@@ -1,0 +1,59 @@
+version: "3.8"
+
+services:
+  # MongoDB para MS Usuarios
+  mongodb:
+    image: mongo:5.0.2
+    container_name: db-usuarios-mongo
+    restart: always
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=Unu#2023
+      - MONGO_INITDB_DATABASE=db_usuario
+    ports:
+      - "27019:27017"
+    networks:
+      - microservices-network
+    volumes:
+      - mongodb_data:/data/db
+
+  # PostgreSQL para MS Producto
+  postgres:
+    image: postgres:alpine3.14
+    container_name: db-producto-postgres
+    restart: always
+    environment:
+      - POSTGRES_DB=db_producto
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=Unu#2023
+    ports:
+      - "5439:5432"
+    networks:
+      - microservices-network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # MySQL para MS Operacion
+  mysql:
+    image: mysql:8.0.26
+    container_name: db-operacion-mysql
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=Unu#2023
+      - MYSQL_DATABASE=db_operacion
+    ports:
+      - "3309:3306"
+    networks:
+      - microservices-network
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+networks:
+  microservices-network:
+    name: ms-unu
+    driver: bridge
+
+volumes:
+  mongodb_data:
+  postgres_data:
+  mysql_data:

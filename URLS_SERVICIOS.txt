@@ -1,0 +1,174 @@
+
+
+================================================================================
+MICROSERVICIO 1: MS-USUARIOS (MongoDB)
+================================================================================
+Base URL: http://localhost:85/api/usuarios
+Base de datos: MongoDB en puerto 27019
+
+Endpoints:
+----------
+1. Login de Usuario
+   - Método: POST
+   - URL: http://localhost:85/api/usuarios/login
+   - Descripción: Autentica un usuario con nombre y clave
+   - Body ejemplo:
+     {
+       "nombre": "admin",
+       "clave": "admin123"
+     }
+
+2. Crear Usuario
+   - Método: POST
+   - URL: http://localhost:85/api/usuarios/crear
+   - Descripción: Crea un nuevo usuario
+   - Body ejemplo:
+     {
+       "nombre": "nuevo_usuario",
+       "clave": "password123"
+     }
+
+Swagger UI:
+-----------
+http://localhost:85/swagger-ui.html
+
+API Docs:
+---------
+http://localhost:85/api-docs
+
+
+================================================================================
+MICROSERVICIO 2: MS-PRODUCTO (PostgreSQL)
+================================================================================
+Base URL: http://localhost:86/api/productos
+Base de datos: PostgreSQL en puerto 5439
+
+Endpoints:
+----------
+1. Actualizar Precio
+   - Método: PUT
+   - URL: http://localhost:86/api/productos/actualizarPrecio
+   - Descripción: Actualiza el precio de un producto existente
+   - Body ejemplo:
+     {
+       "idProducto": 1,
+       "nuevoPrecio": 2799.99
+     }
+
+2. Crear Producto
+   - Método: POST
+   - URL: http://localhost:86/api/productos/crear
+   - Descripción: Crea un nuevo producto
+   - Body ejemplo:
+     {
+       "nombre": "Laptop Dell",
+       "precio": 3500.00
+     }
+
+3. Listar Productos
+   - Método: GET
+   - URL: http://localhost:86/api/productos/listar
+   - Descripción: Obtiene todos los productos
+
+Swagger UI:
+-----------
+http://localhost:86/swagger-ui.html
+
+API Docs:
+---------
+http://localhost:86/api-docs
+
+
+
+================================================================================
+MICROSERVICIO 3: MS-OPERACION (MySQL)
+================================================================================
+Base URL: http://localhost:87/api/operaciones
+Base de datos: MySQL en puerto 3309
+
+Endpoints:
+----------
+1. Registrar Operación
+   - Método: POST
+   - URL: http://localhost:87/api/operaciones/registrar
+   - Descripción: Registra una nueva operación
+   - Body ejemplo:
+     {
+       "idCliente": 1,
+       "tipoOperacion": "COMPRA",
+       "total": 450.00
+     }
+
+2. Listar Operaciones
+   - Método: GET
+   - URL: http://localhost:87/api/operaciones/listar
+   - Descripción: Obtiene todas las operaciones
+
+3. Listar Operaciones por Cliente
+   - Método: GET
+   - URL: http://localhost:87/api/operaciones/cliente/{idCliente}
+   - Descripción: Obtiene todas las operaciones de un cliente
+   - Ejemplo: http://localhost:87/api/operaciones/cliente/1
+
+Swagger UI:
+-----------
+http://localhost:87/swagger-ui.html
+
+API Docs:
+---------
+http://localhost:87/api-docs
+
+================================================================================
+ARCHIVOS DE LOG
+================================================================================
+Los archivos de log de errores se generan automáticamente en:
+- ms-usuarios: logs/ms-usuarios.log
+- ms-producto: logs/ms-producto.log
+- ms-operacion: logs/ms-operacion.log
+
+================================================================================
+INSTRUCCIONES DE DESPLIEGUE
+================================================================================
+1. Levantar las bases de datos:
+   docker-compose up -d
+
+2. Ejecutar los scripts de inicialización de base de datos:
+   - MongoDB: scripts/mongodb-init.js
+   - PostgreSQL: scripts/postgres-init.sql
+   - MySQL: scripts/mysql-init.sql
+
+3. Compilar y ejecutar cada microservicio:
+   - cd ms-usuarios && mvn spring-boot:run
+   - cd ms-producto && mvn spring-boot:run
+   - cd ms-operacion && mvn spring-boot:run
+
+================================================================================
+CONSIDERACIONES TÉCNICAS IMPLEMENTADAS
+================================================================================
+✓ Sin errores de compilación
+✓ Swagger implementado para documentación de APIs
+✓ Log de errores en archivo de texto
+✓ Mapper de objetos (DTOs) para evitar exposición del modelo
+✓ Centralización de rutas (Clase ApiRoutes en cada microservicio)
+✓ Manejador de excepciones global (GlobalExceptionHandler)
+✓ Validación de datos con Bean Validation
+✓ Logging con SLF4J y Lombok
+✓ Uso de Lombok para reducción de código boilerplate
+
+================================================================================
+TECNOLOGÍAS UTILIZADAS
+================================================================================
+- Java 11
+- Spring Boot 2.7.14
+- Spring Data JPA
+- Spring Data MongoDB
+- Lombok
+- SpringDoc OpenAPI (Swagger)
+- MySQL 8.0.26
+- PostgreSQL Alpine 3.14
+- MongoDB 5.0.2
+- Docker & Docker Compose
+
+================================================================================
+FIN DEL DOCUMENTO
+================================================================================
